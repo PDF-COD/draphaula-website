@@ -187,3 +187,55 @@ img{max-width:100%}
 html[data-theme="dark"] .brand-plaque{background:transparent;box-shadow:none}
 html[data-theme="dark"] .brand-plaque:before{content:"";display:block;position:absolute;inset:0;z-index:-1;pointer-events:none;background:url("assets/placa-marca-floral-integrada-limpa-v7.webp") center/100% 100% no-repeat;filter:brightness(1.35) saturate(1.05);opacity:.95;transform:none;translate:none}
 html[data-theme="dark"] .brand-plaque:after{display:none}
+
+/* ===== Movimento sofisticado e discreto (ativo so com JS + GSAP e sem prefers-reduced-motion) ===== */
+html.motion .reveal{opacity:1!important;transform:none!important;transition:none!important}
+html.lenis-on{scroll-behavior:auto}
+html.lenis-on,html.lenis-on body{height:auto}
+.mo-word{display:inline-block;will-change:transform,opacity}
+.motion .site-canvas>section{position:relative}
+.motion .mo-sheet{will-change:transform}
+.motion .mo-dim{position:absolute;inset:0;z-index:30;pointer-events:none;background:#2c1c18;opacity:var(--dim,0)}
+.motion .site-canvas>section+section{box-shadow:0 -22px 46px -20px rgba(58,31,21,.35)}
+.motion .portrait-stage,.motion .brand-row,.motion .hero-copy{will-change:transform}
+.motion .portrait-composite{transform-style:preserve-3d;will-change:transform}
+.motion .story-image img,.motion .contact-still img{will-change:transform}
+.motion .story-copy.has-timeline{position:relative}
+.motion .story-copy.has-timeline p{position:relative;padding-left:22px}
+.motion .story-copy.has-timeline p::before{content:"";position:absolute;left:0;top:.62em;width:8px;height:8px;border-radius:50%;border:1px solid var(--gold);background:transparent;transition:background .5s ease,box-shadow .5s ease}
+.motion .story-copy.has-timeline p.lit::before{background:var(--gold);box-shadow:0 0 0 3px rgba(175,130,74,.18)}
+.motion .mo-timeline{position:absolute;left:3px;top:0;width:1px;background:linear-gradient(var(--gold),rgba(175,130,74,.15));pointer-events:none}
+.motion .story-copy.has-timeline h2,.motion .story-copy.has-timeline .eyebrow,.motion .story-copy.has-timeline .small-ornament{position:relative;z-index:1}
+/* cabecalho compacto */
+.motion .site-header{transition:box-shadow .5s ease}
+.motion .site-header.compact{box-shadow:0 10px 30px rgba(41,20,16,.35)}
+.motion .site-header .nav-wrap{transition:height .45s cubic-bezier(.2,.7,.2,1)}
+@media(min-width:921px){.motion .site-header.compact .nav-wrap{height:60px}}
+/* microinteracoes (so quando o visitante nao pediu menos movimento) */
+@media(prefers-reduced-motion:no-preference){
+  .service-grid article{transition:translate .45s cubic-bezier(.2,.7,.2,1),box-shadow .45s ease,border-color .45s ease,background-color .45s ease}
+  .service-grid article i{transition:scale .5s cubic-bezier(.2,.7,.2,1),rotate .5s cubic-bezier(.2,.7,.2,1),box-shadow .5s ease}
+  .service-grid article:hover,.service-grid article:active{translate:0 -6px;border-color:var(--gold);box-shadow:0 22px 40px -22px rgba(58,31,21,.5),0 0 0 1px rgba(175,130,74,.35),inset 0 0 0 1px rgba(255,236,200,.35);background:rgba(255,249,236,.78)}
+  .service-grid article:hover i,.service-grid article:active i{scale:1.08;rotate:-6deg;box-shadow:0 8px 18px -8px rgba(122,41,56,.6)}
+  .care-strip div{transition:background-color .45s ease,border-color .45s ease,translate .45s cubic-bezier(.2,.7,.2,1)}
+  .care-strip div:hover{background:rgba(255,236,200,.06);border-color:rgba(208,176,128,.6);translate:0 -3px}
+  .hero-specialties a,.contact-actions a{transition:translate .4s cubic-bezier(.2,.7,.2,1),box-shadow .4s ease,border-color .4s ease,background-color .4s ease}
+  .hero-specialties a:hover,.contact-actions a:hover{translate:0 -3px;border-color:var(--gold);box-shadow:0 14px 28px -18px rgba(58,31,21,.55)}
+  .top-whatsapp{position:relative;overflow:hidden;transition:translate .4s cubic-bezier(.2,.7,.2,1),box-shadow .4s ease}
+  .top-whatsapp::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 35%,rgba(255,236,200,.28) 50%,transparent 65%);translate:-120% 0;transition:translate .9s ease;pointer-events:none}
+  .top-whatsapp:hover{translate:0 -2px;box-shadow:0 16px 30px -18px rgba(0,0,0,.6),0 0 0 1px rgba(212,170,114,.5)}
+  .top-whatsapp:hover::after{translate:120% 0}
+  .floating-whatsapp{animation:waPulse 6s ease-in-out infinite;transition:translate .4s cubic-bezier(.2,.7,.2,1),scale .4s cubic-bezier(.2,.7,.2,1),box-shadow .4s ease}
+  .floating-whatsapp:hover{translate:0 -3px;scale:1.04;box-shadow:0 18px 34px -16px rgba(0,0,0,.7),0 0 0 4px rgba(212,170,114,.25)}
+  .plain-whatsapp{transition:letter-spacing .4s ease,color .4s ease}
+  .plain-whatsapp:hover{letter-spacing:.08em}
+  .main-nav a::after{transition:left .35s cubic-bezier(.2,.7,.2,1),right .35s cubic-bezier(.2,.7,.2,1)}
+  .main-nav a:hover::after{left:0;right:0}
+  .theme-toggle{transition:rotate .5s cubic-bezier(.2,.7,.2,1),scale .5s cubic-bezier(.2,.7,.2,1),background-color .4s ease}
+  .theme-toggle:hover{rotate:-20deg;scale:1.06}
+  .submit-button{transition:translate .4s cubic-bezier(.2,.7,.2,1),box-shadow .4s ease,letter-spacing .4s ease}
+  .submit-button:hover{translate:0 -2px;letter-spacing:.12em;box-shadow:0 14px 28px -16px rgba(58,31,21,.6)}
+  input,select,textarea{transition:border-color .35s ease,box-shadow .35s ease}
+  input:focus,select:focus,textarea:focus{box-shadow:0 0 0 3px rgba(175,130,74,.18)}
+}
+@keyframes waPulse{0%,100%{box-shadow:0 0 0 0 rgba(212,170,114,.55),0 8px 22px -10px rgba(0,0,0,.6)}6%{box-shadow:0 0 0 14px rgba(212,170,114,0),0 8px 22px -10px rgba(0,0,0,.6)}12%{box-shadow:0 0 0 0 rgba(212,170,114,0),0 8px 22px -10px rgba(0,0,0,.6)}}
