@@ -16,14 +16,14 @@
   <meta property="og:title" content="Dra. Phaula Ferreira | Links oficiais">
   <meta property="og:description" content="Links oficiais da Dra. Phaula Ferreira — atendimento, localização e site.">
   <meta property="og:url" content="https://draphaula.com.br/bio/">
-  <meta property="og:image" content="https://draphaula.com.br/og-image.jpg">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="630">
+  <meta property="og:image" content="https://draphaula.com.br/phaula-ferreira-jaleco.png">
+  <meta property="og:image:width" content="1029">
+  <meta property="og:image:height" content="1032">
   <meta property="og:image:alt" content="Dra. Phaula Ferreira, médica, CRM-GO 38980">
-  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="Dra. Phaula Ferreira | Links oficiais">
   <meta name="twitter:description" content="Links oficiais da Dra. Phaula Ferreira — atendimento, localização e site.">
-  <meta name="twitter:image" content="https://draphaula.com.br/og-image.jpg">
+  <meta name="twitter:image" content="https://draphaula.com.br/phaula-ferreira-jaleco.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Pinyon+Script&family=Raleway:wght@400;500;600&display=swap" rel="stylesheet">
@@ -167,14 +167,22 @@
     .portrait-frame::before { left: -17px; }
     .portrait-frame::after { right: -17px; }
 
+    .portrait-crop {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      border-radius: 50%;
+      border: 3px solid var(--parchment-light);
+    }
+
     .portrait {
       display: block;
       width: 100%;
       height: 100%;
-      border: 3px solid var(--parchment-light);
-      border-radius: 50%;
       object-fit: cover;
-      object-position: center 34%;
+      object-position: center top;
+      transform: scale(1.25);
+      transform-origin: 50% 0;
       background: var(--coffee);
     }
 
@@ -381,7 +389,9 @@
   <main class="page">
     <section class="folio" aria-labelledby="profile-name">
       <div class="portrait-frame">
-        <img class="portrait" src="foto-dra-phaula-v1.webp" width="320" height="400" alt="Retrato da Dra. Phaula Ferreira">
+        <div class="portrait-crop">
+          <img class="portrait" src="../phaula-ferreira-jaleco.png" width="1029" height="1032" alt="Retrato da Dra. Phaula Ferreira">
+        </div>
       </div>
 
       <h1 id="profile-name">Dra. Phaula Ferreira</h1>
